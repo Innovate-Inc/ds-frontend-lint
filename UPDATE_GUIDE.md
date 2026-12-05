@@ -70,8 +70,8 @@ In the project, check:
 
 ```bash
 npm run verify:ds   # setup passes, or fails exactly where the CHANGELOG will say it should
-npm run lint        # the new rules report what you expect, and nothing else
-npm run fix         # auto-fixes work
+npm run lint:check  # the new rules report what you expect, and nothing else
+npm run lint:fix    # auto-fixes work
 ```
 
 - Test every stack the change touches. A change to `core.mjs` or `bin/cli.mjs` touches all three: `angular`, `react`

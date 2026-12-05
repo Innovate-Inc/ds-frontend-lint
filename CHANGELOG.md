@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Replace separate lint and format scripts with `lint:fix` and `lint:check`, which run both ESLint and Prettier.
+- **Projects must replace the old `fix`, `lint`, `lint:fix`, `format` and `format:check` script definitions with the
+  new `lint:fix` and `lint:check` definitions.** `verify:ds` fails until they do.
+
 ## v0.8.0
 
 - New: project overrides in `eslint.overrides.mjs`. See "Project overrides" in the README. `verify:ds` checks and lists them.

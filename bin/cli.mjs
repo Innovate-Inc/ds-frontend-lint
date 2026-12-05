@@ -48,13 +48,11 @@ const CONFLICTS = [
 ]
 
 const SCRIPTS = {
-  fix: 'prettier --write . && eslint . --fix',
-  lint: 'eslint .',
-  'lint:fix': 'eslint . --fix',
-  format: 'prettier --write .',
-  'format:check': 'prettier --check .',
+  'lint:fix': 'prettier --write . && eslint . --fix',
+  'lint:check': 'eslint . && prettier --check .',
   'verify:ds': 'ds-frontend-lint check',
 }
+const REMOVED_SCRIPTS = ['fix', 'lint', 'format', 'format:check']
 
 const GITIGNORE_BLOCK = [
   '# ds-frontend-lint: commit only the shared VS Code files',
@@ -163,10 +161,11 @@ async function check() {
     bad(`package.json "prettier" must be "${PKG_NAME}/prettier" (setup step 4).`)
   else ok('package.json prettier key')
 
-  const wrongScripts = Object.entries(SCRIPTS).filter(([k, v]) => pkg.scripts?.[k] !== v)
-  if (wrongScripts.length)
-    bad(`package.json scripts missing or changed: ${wrongScripts.map(([k]) => k).join(', ')} (setup step 4).`)
-  else ok('package.json scripts')
+  const wrongScripts = Object.keys(SCRIPTS).filter((k) => pkg.scripts?.[k] !== SCRIPTS[k])
+  const oldScripts = REMOVED_SCRIPTS.filter((k) => pkg.scripts?.[k] !== undefined)
+  if (wrongScripts.length) bad(`package.json scripts missing or changed: ${wrongScripts.join(', ')} (setup step 4).`)
+  if (oldScripts.length) bad(`package.json has old scripts to remove: ${oldScripts.join(', ')} (setup step 4).`)
+  if (!wrongScripts.length && !oldScripts.length) ok('package.json scripts')
 
   if (pkg.eslintConfig) bad('package.json "eslintConfig" should not exist. Remove it (setup step 2).')
 

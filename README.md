@@ -25,7 +25,7 @@ One package gives every project the same ESLint rules, Prettier settings, editor
 4. Copy or Edit those files again as instructed by the results of `verify:ds` (steps 3 - 6 in the initial install guide below). Then run:
 
    ```bash
-   npm run fix
+   npm run lint:fix
    npm run verify:ds
    ```
 
@@ -96,7 +96,7 @@ npm uninstall <package> <package> ...
 
 If a file other than the old lint config imports one of these, like a test setup that imports `globals`, keep that package.
 
-In Angular projects, lint with `npm run lint`, not `ng lint`.
+In Angular projects, use `npm run lint:check`, not `ng lint`.
 
 ### 3. Copy the config files
 
@@ -112,18 +112,19 @@ Copy these files into the **project root**. Replace any that already exist.
 
 ### 4. Edit package.json
 
-Add these keys. Set `stack` to your stack. Keep the project's other scripts.
+Add these keys. Set `stack` to your stack.
 If the project already has scripts with these names, check what they did before replacing them.
+
+Remove any `fix`, `lint`, `format` and `format:check` scripts. `lint:fix` and `lint:check` replace them, and
+`verify:ds` fails while they exist. If CI or a git hook calls one of them, point it at `lint:check` or `lint:fix`.
+Keep the project's other scripts.
 
 ```json
 "prettier": "@innovate/ds-frontend-lint/prettier",
 "ds-frontend-lint": { "stack": "react" },
 "scripts": {
-  "fix": "prettier --write . && eslint . --fix",
-  "lint": "eslint .",
-  "lint:fix": "eslint . --fix",
-  "format": "prettier --write .",
-  "format:check": "prettier --check .",
+  "lint:fix": "prettier --write . && eslint . --fix",
+  "lint:check": "eslint . && prettier --check .",
   "verify:ds": "ds-frontend-lint check"
 }
 ```
@@ -157,7 +158,7 @@ If the project already has a `.vscode/settings.json`, don't replace it. Add our 
 ```bash
 git add -A
 git add --renormalize .
-npm run fix
+npm run lint:fix
 npm run verify:ds
 git add -A
 git commit -m "chore: add ds-frontend-lint"
@@ -165,19 +166,16 @@ git commit -m "chore: add ds-frontend-lint"
 
 `verify:ds` checks the setup. If it finds a problem, it names the file and the step to fix.
 
-`fix` can still show code problems that you must fix by hand, like a conditional hook or a missing `alt`.
+`lint:fix` can still show code problems that you must fix by hand, like a conditional hook or a missing `alt`.
 Fix those, or commit and fix them in follow-up work.
 
 ## Scripts
 
-| Script                 | What it does                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| `npm run fix`          | Main script. Formats every file, then fixes code problems. Shows what you must fix by hand.       |
-| `npm run lint`         | Checks JS/TS for problems and formatting                                                          |
-| `npm run lint:fix`     | Fixes what can be fixed automatically                                                             |
-| `npm run format`       | Formats every file (HTML, SCSS, JSON, Markdown too)                                               |
-| `npm run format:check` | Checks formatting without changing files                                                          |
-| `npm run verify:ds`    | Checks that the ds-frontend-lint setup is complete and unchanged. Run it after setup and updates. |
+| Script               | What it does                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
+| `npm run lint:fix`   | Formats every file and fixes code problems automatically. Shows what you must fix by hand.        |
+| `npm run lint:check` | Checks code for problems and every file's formatting. Changes nothing.                            |
+| `npm run verify:ds`  | Checks that the ds-frontend-lint setup is complete and unchanged. Run it after setup and updates. |
 
 `verify:ds` runs `ds-frontend-lint check`. It only reads files. It never changes them.
 

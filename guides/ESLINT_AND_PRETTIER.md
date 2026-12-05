@@ -34,12 +34,11 @@ Every path reads the same Prettier settings, so the output is always the same.
 
 ## What you actually do
 
-| Task               | Command             |
-|--------------------|---------------------|
-| Fix everything     | `npm run fix`       |
-| Check installation | `npm run verify:ds` |
-| Fix code problems  | `npm run lint:fix`  |
-| Format every file  | `npm run format`    |
+| Task                      | Command              |
+| ------------------------- | -------------------- |
+| Fix code and formatting   | `npm run lint:fix`   |
+| Check code and formatting | `npm run lint:check` |
+| Check installation        | `npm run verify:ds`  |
 
 In the IDE: save the file. That's it.
 
@@ -52,7 +51,7 @@ Your project's `eslint.config.mjs` is one line that points at the shared config.
 ## If something looks wrong
 
 - **Formatting doesn't apply on save:** check the [IDE setup guide](IDE_SETUP.md). It's almost always the Prettier file pattern or the fix-on-save checkbox.
-- **`verify:ds` says a standard file changed:** copy it again from ds-frontend-lint (setup steps 3 and 5 in the README).
+- **`verify:ds` says a standard file changed:** copy it again from ds-frontend-lint (setup steps 3 and 6 in the README).
 - **Every line flagged after cloning on Windows:** line endings. Run `git add --renormalize .` and commit.
 
 ## Why not Biome?
