@@ -18,7 +18,7 @@ One package gives every project the same ESLint rules, Prettier settings, editor
 2. Install the new version with the full command below. **Do not only edit the tag in `package.json` and rely on `npm i`. npm can keep the old version from `package-lock.json`, and it does not tell you.**
 
 ```bash
-   npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.11.0
+   npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.12.0
 ```
 
 3. Run `npm run verify:ds`. It lists any standard file that no longer matches. If all is successful, skip to step 5.
@@ -48,13 +48,13 @@ Requirements: ESLint 9 support. For Angular, a version that angular-eslint 19 or
 React or vanilla:
 
 ```bash
-npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.11.0 eslint@9 prettier typescript
+npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.12.0 eslint@9 prettier typescript
 ```
 
 Angular (use the angular-eslint major that matches your Angular major):
 
 ```bash
-npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.11.0 eslint@9 prettier typescript angular-eslint@<angular-major>
+npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.12.0 eslint@9 prettier typescript angular-eslint@<angular-major>
 ```
 
 ### 2. Remove old configs

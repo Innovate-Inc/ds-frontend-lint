@@ -60,7 +60,8 @@ The `eslint-plugin-import-x` recommended preset catches import mistakes in JS fi
 | `no-named-as-default`        | off    | Style warning, not a bug.                             |
 | `no-named-as-default-member` | off    | Style warning, not a bug.                             |
 
-Config files (`*.config.*`) and `scripts/` get Node globals, like `process`.
+Config files (`*.config.*`) and `scripts/` run in Node. They get Node globals, like `process`, and no browser globals, so
+`window` or `document` there is an error. Other JS and TS files get browser globals.
 
 Test files get the test runner's globals, like `describe`, `it` and `expect`, plus Node globals. This covers Jest, Vitest
 and Jasmine/Karma. Test files are `*.spec.*`, `*.test.*`, anything in `__tests__/` or `__mocks__/`, and setup files like

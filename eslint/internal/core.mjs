@@ -8,16 +8,25 @@ export const ignores = {
   ignores: ['dist/', 'build/', 'coverage/', '.angular/', 'node_modules/'],
 }
 
+// Tooling files run in Node, not the browser
+const nodeToolingFiles = ['*.config.{js,mjs,cjs,ts,mts,cts}', 'scripts/**/*.{js,mjs,cjs,ts}']
+
 export const core = [
   // JavaScript and TypeScript
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
     extends: [eslint.configs.recommended],
-    languageOptions: {
-      globals: { ...globals.browser },
-    },
     rules: {
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+    },
+  },
+
+  // Browser globals for app code. A separate block, so ignores here don't drop the recommended rules above.
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    ignores: nodeToolingFiles,
+    languageOptions: {
+      globals: { ...globals.browser },
     },
   },
 
@@ -54,9 +63,8 @@ export const core = [
     },
   },
 
-  // Tooling files run in Node, not the browser
   {
-    files: ['*.config.{js,mjs,cjs,ts,mts,cts}', 'scripts/**/*.{js,mjs,cjs,ts}'],
+    files: nodeToolingFiles,
     languageOptions: {
       globals: { ...globals.node },
     },

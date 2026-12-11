@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.12.0
+
+- Config files (`*.config.*`) and `scripts/` no longer get browser globals, only Node globals. `no-undef` now catches
+  `window`, `document` and other browser-only names there, which throw when the file runs in Node. Test files in
+  `scripts/` get Node and test-runner globals, without browser globals.
+- **Projects may see new `no-undef` errors in config files and `scripts/`.** Fix the code, or move browser code out of
+  those files. Projects with an override that turns off browser globals for these files can remove it.
+
 ## v0.11.0
 
 - React rules now cover JSX in `.js` files, for older React apps that keep JSX there.
