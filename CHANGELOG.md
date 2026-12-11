@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## v0.11.0
+
+- React rules now cover JSX in `.js` files, for older React apps that keep JSX there.
+- JS files get the `eslint-plugin-import-x` recommended rules: bad import paths, missing exports and duplicate imports.
+  Projects can remove `eslint-plugin-import-x` from their own dependencies.
+- `.prettierignore` ends with a `# Project ignores below` line. Projects can add their own ignores below it, and
+  `verify:ds` doesn't compare them.
+- **Projects must copy the new `.prettierignore` from `templates/common/`, then add back any project ignores below the
+  marker.** `verify:ds` fails until they do.
+
+## v0.10.0
 
 - Replace separate lint and format scripts with `lint:fix` and `lint:check`, which run both ESLint and Prettier.
 - **Projects must replace the old `fix`, `lint`, `lint:fix`, `format` and `format:check` script definitions with the

@@ -18,7 +18,7 @@ One package gives every project the same ESLint rules, Prettier settings, editor
 2. Install the new version with the full command below. **Do not only edit the tag in `package.json` and rely on `npm i`. npm can keep the old version from `package-lock.json`, and it does not tell you.**
 
 ```bash
-   npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.8.0
+   npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.11.0
 ```
 
 3. Run `npm run verify:ds`. It lists any standard file that no longer matches. If all is successful, skip to step 5.
@@ -48,13 +48,13 @@ Requirements: ESLint 9 support. For Angular, a version that angular-eslint 19 or
 React or vanilla:
 
 ```bash
-npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.8.0 eslint@9 prettier typescript
+npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.11.0 eslint@9 prettier typescript
 ```
 
 Angular (use the angular-eslint major that matches your Angular major):
 
 ```bash
-npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.8.0 eslint@9 prettier typescript angular-eslint@<angular-major>
+npm install --save-dev github:Innovate-Inc/ds-frontend-lint#v0.11.0 eslint@9 prettier typescript angular-eslint@<angular-major>
 ```
 
 ### 2. Remove old configs
@@ -86,6 +86,7 @@ npm ls --depth=0 | grep -i -E "eslint|prettier|globals"
 | `@typescript-eslint/parser`, `@typescript-eslint/eslint-plugin`                                       | The old two-package form of `typescript-eslint`.       |
 | `eslint-config-prettier`, `eslint-plugin-prettier`                                                    | ds-frontend-lint includes them.                        |
 | `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`                          | ds-frontend-lint includes them.                        |
+| `eslint-plugin-import-x`                                                                              | ds-frontend-lint includes it.                          |
 | `eslint-plugin-react-refresh`                                                                         | Vite adds it. The standard doesn't use it.             |
 | `@angular-eslint/builder`, `@angular-eslint/eslint-plugin` and the other `@angular-eslint/*` packages | `angular-eslint` includes them.                        |
 | Other shared configs and plugins, like `eslint-config-airbnb` or `eslint-plugin-import`               | Another standard. Read the old config first, as above. |
@@ -182,6 +183,8 @@ Fix those, or commit and fix them in follow-up work.
 ## Rules
 
 - Most standard files have a "Managed by ds-frontend-lint" header. Don't edit them. `verify:ds` fails if they change.
+- `.prettierignore` is managed above the `# Project ignores below` line. Add the project's own ignores below it, like a
+  generated file that is committed.
 - Don't change rules in a project, except through `eslint.overrides.mjs`. See [Project overrides](#project-overrides).
 - See [guides/RULES.md](guides/RULES.md) for the rules and the reasons behind them.
 

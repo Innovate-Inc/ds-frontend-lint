@@ -50,6 +50,16 @@ Two rules stay TS only: `no-require-imports` (CommonJS JS uses `require` on purp
 Some core rules are off for TS files because the TypeScript compiler already catches those problems, like `no-undef`.
 They stay on for JS files, which have no compiler.
 
+### Imports (JS only)
+
+The `eslint-plugin-import-x` recommended preset catches import mistakes in JS files. In TS files, the compiler already does.
+
+| Rule                         | Level  | Why                                                   |
+| ---------------------------- | ------ | ----------------------------------------------------- |
+| `import-x` recommended       | preset | Bad import paths, missing exports, duplicate imports. |
+| `no-named-as-default`        | off    | Style warning, not a bug.                             |
+| `no-named-as-default-member` | off    | Style warning, not a bug.                             |
+
 Config files (`*.config.*`) and `scripts/` get Node globals, like `process`.
 
 Test files get the test runner's globals, like `describe`, `it` and `expect`, plus Node globals. This covers Jest, Vitest
@@ -70,11 +80,13 @@ and Jasmine/Karma. Test files are `*.spec.*`, `*.test.*`, anything in `__tests__
 
 ## React
 
+These rules cover `.js`, `.jsx` and `.tsx` files. Older React apps keep JSX in `.js` files.
+
 | Rule                    | Level  | Why                                                |
 | ----------------------- | ------ | -------------------------------------------------- |
 | react + jsx-runtime     | preset | React bugs. No need to import React in every file. |
 | react-hooks recommended | preset | Hook rules, including the React Compiler rules.    |
 | jsx-a11y recommended    | preset | Accessibility. Matches Angular's a11y rules.       |
-| `prop-types`            | off    | TypeScript covers this.                            |
+| `prop-types`            | off    | TypeScript types props. JS projects choose.        |
 | Self-closing components | warn   | `<Foo />` instead of `<Foo></Foo>`.                |
 | No useless fragments    | warn   | Removes extra `<></>`.                             |

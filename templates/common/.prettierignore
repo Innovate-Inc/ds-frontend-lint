@@ -1,7 +1,8 @@
-# Managed by @innovate/ds-frontend-lint. Do not edit. Change it in ds-frontend-lint instead.
+# Managed by @innovate/ds-frontend-lint. Do not edit above the marker. Add project ignores below it.
 node_modules
 dist
 build
 coverage
 .angular
 package-lock.json
+# Project ignores below

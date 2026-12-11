@@ -70,6 +70,10 @@ const SETTINGS_FILE = '.vscode/settings.json'
 const OVERRIDES_FILE = 'eslint.overrides.mjs'
 const OVERRIDE_NAME = /^(migration|permanent):\s*\S/i
 
+// Lines after this marker belong to the project and are not compared.
+const PRETTIERIGNORE = '.prettierignore'
+const PROJECT_MARKER = '# Project ignores below\n'
+
 // ---------------- helpers ----------------
 
 const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null)
@@ -104,6 +108,12 @@ function standardFiles(stack) {
 function fail(msg) {
   console.error(`\n✖ ${msg}\n`)
   process.exit(1)
+}
+
+/** Returns the part of a file that must match the template. */
+function managedPart(dest, text) {
+  const i = dest === PRETTIERIGNORE ? text.indexOf(PROJECT_MARKER) : -1
+  return i === -1 ? text : text.slice(0, i + PROJECT_MARKER.length)
 }
 
 // ---------------- check ----------------
@@ -150,7 +160,7 @@ async function check() {
       )
       if (wrong.length) bad(`${dest} has missing or changed settings: ${wrong.map(([k]) => k).join(', ')} (${step}).`)
       else ok(dest)
-    } else if (theirs.replace(/\r\n/g, '\n') !== ours) {
+    } else if (managedPart(dest, theirs.replace(/\r\n/g, '\n')) !== ours) {
       bad(`${dest} does not match ds-frontend-lint. Copy it again (${step}).`)
     } else {
       ok(dest)

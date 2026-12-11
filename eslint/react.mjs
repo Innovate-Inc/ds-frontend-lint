@@ -9,7 +9,8 @@ import { prettier } from './internal/prettier.mjs'
 
 const stack = [
   {
-    files: ['**/*.{jsx,tsx}'],
+    // .js too: older React apps keep JSX in .js files
+    files: ['**/*.{js,jsx,tsx}'],
     extends: [
       react.configs.flat.recommended,
       react.configs.flat['jsx-runtime'], // React 17+: no need to import React in every file
@@ -20,7 +21,7 @@ const stack = [
       react: { version: 'detect' },
     },
     rules: {
-      'react/prop-types': 'off', // TypeScript covers this
+      'react/prop-types': 'off', // TypeScript types props; JS projects choose whether to use PropTypes
       'react/self-closing-comp': 'warn',
       'react/jsx-no-useless-fragment': 'warn',
     },

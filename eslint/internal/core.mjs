@@ -2,6 +2,7 @@
 import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import globals from 'globals'
+import importX from 'eslint-plugin-import-x'
 
 export const ignores = {
   ignores: ['dist/', 'build/', 'coverage/', '.angular/', 'node_modules/'],
@@ -30,6 +31,16 @@ export const core = [
       'prefer-spread': 'error',
       'no-array-constructor': 'error',
       'no-unused-expressions': 'error',
+    },
+  },
+
+  // JavaScript only: bad import paths and missing exports. The TypeScript compiler checks these in TS.
+  {
+    files: ['**/*.{js,mjs,cjs,jsx}'],
+    extends: [importX.flatConfigs.recommended],
+    rules: {
+      'import-x/no-named-as-default': 'off',
+      'import-x/no-named-as-default-member': 'off',
     },
   },
 
